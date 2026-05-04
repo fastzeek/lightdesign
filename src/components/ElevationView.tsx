@@ -20,7 +20,7 @@ const ElevationView: React.FC<ElevationViewProps> = ({ wallId, onClose }) => {
   const widthPx = inchesToPixels(wallLengthInches);
   const heightPx = inchesToPixels(settings.defaultCeilingHeight);
 
-  const StageComponent: any = Stage;
+
 
   return (
     <div style={{ position: 'absolute', top: 50, left: 50, right: 350, bottom: 50, backgroundColor: 'white', border: '2px solid black', zIndex: 1000, display: 'flex', flexDirection: 'column' }}>
@@ -29,12 +29,12 @@ const ElevationView: React.FC<ElevationViewProps> = ({ wallId, onClose }) => {
         <button onClick={onClose}>Close</button>
       </div>
       <div style={{ flex: 1, overflow: 'auto', padding: '20px', backgroundColor: '#f9f9f9' }}>
-        <StageComponent width={Math.max(800, widthPx + 40)} height={Math.max(600, heightPx + 40)}>
+        <Stage width={Math.max(800, widthPx + 40)} height={Math.max(600, heightPx + 40)}>
           <Layer>
             <Rect x={20} y={20} width={widthPx} height={heightPx} fill="#e0e0e0" stroke="black" strokeWidth={2} />
             <Text x={20} y={heightPx + 30} text={`Wall Length: ${wallLengthInches.toFixed(1)}" | Ceiling: ${settings.defaultCeilingHeight}"`} />
           </Layer>
-        </StageComponent>
+        </Stage>
       </div>
     </div>
   );

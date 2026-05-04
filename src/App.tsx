@@ -10,7 +10,15 @@ function App() {
   const [currentTool, setCurrentTool] = useState<Tool>('select');
   const [showHeatmap, setShowHeatmap] = useState<boolean>(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const { rooms, walls, objects, wallObjects, lights, settings, loadState } = useStore();
+
+  // Use selectors for Zustand v5
+  const rooms = useStore((state) => state.rooms);
+  const walls = useStore((state) => state.walls);
+  const objects = useStore((state) => state.objects);
+  const wallObjects = useStore((state) => state.wallObjects);
+  const lights = useStore((state) => state.lights);
+  const settings = useStore((state) => state.settings);
+  const loadState = useStore((state) => state.loadState);
 
   const handleSave = () => downloadSessionJSON({ rooms, walls, objects, wallObjects, lights, settings });
   const handleLoad = async (e: React.ChangeEvent<HTMLInputElement>) => {

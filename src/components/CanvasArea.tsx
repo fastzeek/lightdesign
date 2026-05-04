@@ -69,16 +69,14 @@ const CanvasArea: React.FC<CanvasAreaProps> = ({ currentTool, onToolComplete, sh
 
   const handleDblClick = (e: Konva.KonvaEventObject<MouseEvent>) => {
     if (e.target instanceof Konva.Line) {
-      const walls = useStore.getState().walls;
-      if (walls.length > 0) setSelectedWallId(walls[0].id);
+      const wallId = e.target.id();
+      if (wallId) setSelectedWallId(wallId);
     }
   };
 
-  const StageComponent: any = Stage;
-
   return (
     <div style={{ width: '100%', height: '100%', backgroundColor: '#f0f0f0', overflow: 'hidden' }}>
-      <StageComponent width={stageSize.width} height={stageSize.height} scaleX={scale} scaleY={scale} x={position.x} y={position.y} onWheel={handleWheel} onClick={handleStageClick} onDoubleClick={handleDblClick} draggable={currentTool === 'select'} ref={stageRef as any} style={{ cursor: currentTool === 'wall' ? 'crosshair' : (currentTool !== 'select' ? 'copy' : 'default') }}>
+      <Stage width={stageSize.width} height={stageSize.height} scaleX={scale} scaleY={scale} x={position.x} y={position.y} onWheel={handleWheel} onClick={handleStageClick} onDoubleClick={handleDblClick} draggable={currentTool === 'select'} ref={stageRef} style={{ cursor: currentTool === 'wall' ? 'crosshair' : (currentTool !== 'select' ? 'copy' : 'default') }}>
         <Heatmap visible={showHeatmap} />
         <FloorPlan isDrawingWall={currentTool === 'wall'} onWallComplete={onToolComplete} />
         <Layer>
@@ -86,7 +84,7 @@ const CanvasArea: React.FC<CanvasAreaProps> = ({ currentTool, onToolComplete, sh
           {lights.map(light => <LightFixture key={light.id} id={light.id} />)}
           {viewpointPos && <Viewpoint position={viewpointPos} onMove={setViewpointPos} />}
         </Layer>
-      </StageComponent>
+      </Stage>
       {selectedWallId && <ElevationView wallId={selectedWallId} onClose={() => setSelectedWallId(null)} />}
     </div>
   );

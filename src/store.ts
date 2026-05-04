@@ -66,7 +66,7 @@ interface AppState extends SessionState {
   loadState: (state: SessionState) => void;
 }
 
-export const useStore = create<AppState>((set) => ({
+export const useStore = create<AppState>()((set) => ({
   rooms: [], walls: [], objects: [], wallObjects: [], lights: [],
   settings: { defaultCeilingHeight: 108 },
   addWall: (wall) => set((state) => ({ walls: [...state.walls, wall] })),

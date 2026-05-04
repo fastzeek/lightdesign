@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { Group, Rect } from 'react-konva';
+import { Group, Rect, Layer } from 'react-konva';
 import { useStore } from '../store';
 import { inchesToPixels } from '../utils/units';
 import { calculateLuxAtPoint } from '../utils/lighting';
@@ -46,6 +46,6 @@ const Heatmap: React.FC<HeatmapProps> = ({ visible }) => {
   }, [visible, lights, settings.defaultCeilingHeight]);
 
   if (!visible) return null;
-  return <Group>{grid}</Group>;
+  return <Layer><Group>{grid}</Group></Layer>;
 };
 export default Heatmap;
