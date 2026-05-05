@@ -4,6 +4,6 @@ import App from './App';
 
 test('renders the app header', () => {
   render(<App />);
-  const headerElement = screen.getByText(/Recessed Lighting Planner/i);
+  const headerElement = screen.getByText(/Recessed Planner/i);
   expect(headerElement).toBeInTheDocument();
 });

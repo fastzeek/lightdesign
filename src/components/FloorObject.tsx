@@ -10,6 +10,7 @@ const FloorObject: React.FC<FloorObjectProps> = ({ id }) => {
   const obj = useStore((state) => state.objects.find(o => o.id === id));
   const updateObject = useStore((state) => state.updateObject);
   const [isDragging, setIsDragging] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
 
   if (!obj) return null;
 
@@ -25,9 +26,37 @@ const FloorObject: React.FC<FloorObjectProps> = ({ id }) => {
   };
 
   return (
-    <Group x={xPx} y={yPx} draggable onDragStart={handleDragStart} onDragEnd={handleDragEnd}>
-      <Rect width={widthPx} height={depthPx} fill={obj.isReflective ? '#aaddff' : '#cccccc'} stroke="black" strokeWidth={1} shadowColor="black" shadowBlur={isDragging ? 10 : 0} shadowOffset={{ x: isDragging ? 5 : 0, y: isDragging ? 5 : 0 }} shadowOpacity={0.6} />
-      <Text text={obj.name} fontSize={12} fill="black" align="center" verticalAlign="middle" width={widthPx} height={depthPx} />
+    <Group
+      x={xPx}
+      y={yPx}
+      draggable
+      onDragStart={handleDragStart}
+      onDragEnd={handleDragEnd}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+    >
+      <Rect
+        width={widthPx}
+        height={depthPx}
+        fill={obj.isReflective ? '#dbeafe' : '#f3f4f6'}
+        stroke={isHovered ? '#3b82f6' : '#9ca3af'}
+        strokeWidth={isHovered ? 2 : 1}
+        shadowColor="black"
+        shadowBlur={isDragging ? 15 : 5}
+        shadowOffset={{ x: isDragging ? 5 : 2, y: isDragging ? 5 : 2 }}
+        shadowOpacity={isDragging ? 0.3 : 0.1}
+        cornerRadius={4}
+      />
+      <Text
+        text={obj.name}
+        fontSize={12}
+        fontFamily="Inter, sans-serif"
+        fill="#374151"
+        align="center"
+        verticalAlign="middle"
+        width={widthPx}
+        height={depthPx}
+      />
     </Group>
   );
 };

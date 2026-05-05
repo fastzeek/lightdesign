@@ -1,2 +1,217 @@
-body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
-.App { text-align: left; }
+:root {
+  --primary-color: #4f46e5; /* Indigo 600 */
+  --primary-hover: #4338ca; /* Indigo 700 */
+  --bg-color: #f3f4f6; /* Gray 100 */
+  --toolbar-bg: #1f2937; /* Gray 800 */
+  --sidebar-bg: #ffffff;
+  --text-dark: #111827; /* Gray 900 */
+  --text-light: #f9fafb; /* Gray 50 */
+  --border-color: #e5e7eb; /* Gray 200 */
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--bg-color);
+  color: var(--text-dark);
+}
+
+.App {
+  text-align: left;
+}
+
+/* Button Reset & Base Styles */
+button {
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+/* Toolbar Styles */
+.toolbar {
+  height: 60px;
+  background-color: var(--toolbar-bg);
+  color: var(--text-light);
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  z-index: 10;
+}
+
+.toolbar h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.tool-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(255,255,255,0.1);
+  padding: 4px;
+  border-radius: 8px;
+}
+
+.tool-btn {
+  background: transparent;
+  color: var(--text-light);
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.tool-btn:hover {
+  background: rgba(255,255,255,0.15);
+}
+
+.tool-btn.active {
+  background: var(--primary-color);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+
+.tool-btn.special {
+  background-color: #3b82f6; /* Blue 500 */
+}
+.tool-btn.special:hover {
+  background-color: #2563eb; /* Blue 600 */
+}
+
+/* Action Buttons (Save/Load) */
+.action-btn {
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: white;
+}
+
+.action-btn.save {
+  background-color: #10b981; /* Emerald 500 */
+}
+.action-btn.save:hover { background-color: #059669; }
+
+.action-btn.load {
+  background-color: #6366f1; /* Indigo 500 */
+}
+.action-btn.load:hover { background-color: #4f46e5; }
+
+
+/* Sidebar Styles */
+.sidebar {
+  width: 320px;
+  background-color: var(--sidebar-bg);
+  border-left: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  box-shadow: -2px 0 5px rgba(0,0,0,0.02);
+  z-index: 5;
+}
+
+.sidebar-header {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.sidebar-header h3 {
+  margin: 0;
+  font-size: 1.125rem;
+  color: var(--text-dark);
+}
+
+.sidebar-content {
+  padding: 24px;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.stat-card {
+  background: var(--bg-color);
+  padding: 16px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  border: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.stat-icon {
+  background: white;
+  padding: 10px;
+  border-radius: 8px;
+  color: var(--primary-color);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.stat-info h4 {
+  margin: 0;
+  font-size: 0.875rem;
+  color: #6b7280; /* Gray 500 */
+  font-weight: 500;
+}
+
+.stat-info p {
+  margin: 4px 0 0 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+/* Custom Checkbox */
+.toggle-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: white;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 0 12px;
+}
+
+.toggle-wrapper input[type="checkbox"] {
+  appearance: none;
+  width: 36px;
+  height: 20px;
+  background: #4b5563; /* Gray 600 */
+  border-radius: 20px;
+  position: relative;
+  cursor: pointer;
+  outline: none;
+  transition: background 0.3s;
+}
+
+.toggle-wrapper input[type="checkbox"]::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  background: white;
+  border-radius: 50%;
+  transition: left 0.3s;
+}
+
+.toggle-wrapper input[type="checkbox"]:checked {
+  background: #10b981;
+}
+
+.toggle-wrapper input[type="checkbox"]:checked::after {
+  left: 18px;
+}

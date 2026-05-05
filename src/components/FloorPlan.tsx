@@ -90,14 +90,26 @@ const FloorPlan: React.FC<FloorPlanProps> = ({ isDrawingWall, onWallComplete }) 
         const strokeWidth = inchesToPixels(wall.thickness || 6);
 
         return (
-          <Line key={wall.id} id={wall.id} points={[startX, startY, endX, endY]} stroke="black" strokeWidth={strokeWidth} lineCap="round" lineJoin="round" hitStrokeWidth={Math.max(strokeWidth, 20)} />
+          <Line
+            key={wall.id}
+            id={wall.id}
+            points={[startX, startY, endX, endY]}
+            stroke="#1f2937"
+            strokeWidth={strokeWidth}
+            lineCap="square"
+            lineJoin="miter"
+            hitStrokeWidth={Math.max(strokeWidth, 20)}
+            shadowColor="rgba(0,0,0,0.2)"
+            shadowBlur={5}
+            shadowOffset={{x: 2, y: 2}}
+          />
         );
       })}
       {isDrawingWall && activePoints.length === 2 && currentPointerPos && (
-        <Line points={[activePoints[0], activePoints[1], currentPointerPos.x, currentPointerPos.y]} stroke="gray" strokeWidth={inchesToPixels(6)} dash={[10, 5]} />
+        <Line points={[activePoints[0], activePoints[1], currentPointerPos.x, currentPointerPos.y]} stroke="#6366f1" strokeWidth={inchesToPixels(6)} dash={[10, 5]} />
       )}
       {isDrawingWall && activePoints.length === 2 && (
-        <Circle x={activePoints[0]} y={activePoints[1]} radius={5} fill="red" />
+        <Circle x={activePoints[0]} y={activePoints[1]} radius={6} fill="#ef4444" stroke="white" strokeWidth={2} />
       )}
     </Layer>
   );

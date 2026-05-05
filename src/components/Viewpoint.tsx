@@ -21,16 +21,52 @@ const Viewpoint: React.FC<ViewpointProps> = ({ position, onMove }) => {
 
   const hasGlare = detectGlare({ position, height: 60 }, lights, wallObjects, settings.defaultCeilingHeight);
 
+  const handleDragStart = () => setIsDragging(true);
   const handleDragEnd = (e: Konva.KonvaEventObject<DragEvent>) => {
     setIsDragging(false);
     onMove({ x: pixelsToInches(e.target.x()), y: pixelsToInches(e.target.y()) });
   };
 
   return (
-    <Group x={xPx} y={yPx} draggable onDragStart={() => setIsDragging(true)} onDragEnd={handleDragEnd}>
-      <Arc x={0} y={0} innerRadius={0} outerRadius={inchesToPixels(48)} angle={90} rotation={-45} fill="rgba(0, 150, 255, 0.2)" />
-      <Circle x={0} y={0} radius={15} fill={hasGlare ? "red" : "blue"} stroke="white" strokeWidth={2} />
-      {hasGlare && <Text x={15} y={-15} text="⚠️ Glare!" fill="red" fontSize={14} fontStyle="bold" />}
+    <Group x={xPx} y={yPx} draggable onDragStart={handleDragStart} onDragEnd={handleDragEnd}>
+      <Arc
+        x={0}
+        y={0}
+        innerRadius={0}
+        outerRadius={inchesToPixels(36)}
+        angle={70}
+        rotation={-35}
+        fill={hasGlare ? "rgba(239, 68, 68, 0.3)" : "rgba(59, 130, 246, 0.2)"}
+      />
+      <Circle
+        x={0}
+        y={0}
+        radius={12}
+        fill={hasGlare ? "#ef4444" : "#3b82f6"}
+        stroke="white"
+        strokeWidth={3}
+        shadowColor="black"
+        shadowBlur={4}
+        shadowOpacity={0.2}
+      />
+      <Circle
+        x={0}
+        y={0}
+        radius={4}
+        fill="white"
+      />
+      {hasGlare && (
+        <Text
+          x={18}
+          y={-18}
+          text="⚠️ Glare Warning"
+          fill="#dc2626"
+          fontSize={12}
+          fontFamily="Inter, sans-serif"
+          fontStyle="bold"
+          padding={4}
+        />
+      )}
     </Group>
   );
 };

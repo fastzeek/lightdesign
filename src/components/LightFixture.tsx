@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Group, Circle } from 'react-konva';
+import { Group, Circle, Arc } from 'react-konva';
 import { useStore } from '../store';
 import { inchesToPixels, pixelsToInches } from '../utils/units';
 import { calculateBeamRadius } from '../utils/lighting';
@@ -27,10 +27,56 @@ const LightFixture: React.FC<LightFixtureProps> = ({ id }) => {
   };
 
   return (
-    <Group x={xPx} y={yPx} draggable onDragStart={handleDragStart} onDragEnd={handleDragEnd} onMouseEnter={() => setIsHovered(true)} onMouseLeave={() => setIsHovered(false)}>
-      <Circle x={0} y={0} radius={beamRadiusPx} fill={isHovered ? "rgba(255, 255, 100, 0.4)" : "rgba(255, 255, 150, 0.2)"} stroke={isHovered ? "rgba(255, 200, 0, 0.8)" : "transparent"} strokeWidth={2} listening={false} />
-      <Circle x={0} y={0} radius={inchesToPixels(3)} fill="#ffffff" stroke={isHovered || isDragging ? "#ff9900" : "#333333"} strokeWidth={2} />
-      <Circle x={0} y={0} radius={inchesToPixels(2)} fill="#ffffcc" />
+    <Group
+      x={xPx}
+      y={yPx}
+      draggable
+      onDragStart={handleDragStart}
+      onDragEnd={handleDragEnd}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+    >
+      {/* Beam Spread */}
+      <Circle
+        x={0}
+        y={0}
+        radius={beamRadiusPx}
+        fill={isHovered ? "rgba(253, 224, 71, 0.4)" : "rgba(253, 224, 71, 0.15)"}
+        stroke={isHovered ? "rgba(251, 191, 36, 0.8)" : "transparent"}
+        strokeWidth={1}
+        listening={false}
+      />
+
+      {/* Outer Trim */}
+      <Circle
+        x={0}
+        y={0}
+        radius={inchesToPixels(3)}
+        fill="#ffffff"
+        stroke={isHovered || isDragging ? "#3b82f6" : "#cbd5e1"}
+        strokeWidth={isHovered || isDragging ? 3 : 2}
+        shadowColor="black"
+        shadowBlur={4}
+        shadowOpacity={0.15}
+        shadowOffset={{x: 0, y: 2}}
+      />
+      {/* Inner Baffle */}
+      <Circle
+        x={0}
+        y={0}
+        radius={inchesToPixels(2.2)}
+        fill="#f8fafc"
+      />
+      {/* Bulb Core */}
+      <Circle
+        x={0}
+        y={0}
+        radius={inchesToPixels(1)}
+        fill="#fef08a"
+        shadowColor="#fef08a"
+        shadowBlur={10}
+        shadowOpacity={0.8}
+      />
     </Group>
   );
 };

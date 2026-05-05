@@ -11,22 +11,32 @@ const Heatmap: React.FC<HeatmapProps> = ({ visible }) => {
   const settings = useStore(state => state.settings);
 
   const gridSizeInches = 12;
-  const gridWidthInches = 240;
-  const gridHeightInches = 240;
+  const gridWidthInches = 360; // Expanded area
+  const gridHeightInches = 360;
 
   const grid = useMemo(() => {
     if (!visible || lights.length === 0) return [];
 
     const cells = [];
-    const maxExpectedLux = 500;
+    const maxExpectedLux = 800;
 
     const getHeatColor = (lux: number) => {
       if (lux <= 0) return 'transparent';
       const intensity = Math.min(1, lux / maxExpectedLux);
-      const r = Math.floor(255 * intensity);
-      const g = Math.floor(255 * (1 - Math.abs(intensity - 0.5) * 2));
-      const b = Math.floor(255 * (1 - intensity));
-      return `rgba(${r}, ${g}, ${b}, 0.5)`;
+
+      // Viridis-like colormap approximation
+      let r, g, b;
+      if (intensity < 0.25) {
+        r = 68; g = 1; b = 84;
+      } else if (intensity < 0.5) {
+        r = 59; g = 82; b = 139;
+      } else if (intensity < 0.75) {
+        r = 33; g = 145; b = 140;
+      } else {
+        r = 253; g = 231; b = 37;
+      }
+
+      return `rgba(${r}, ${g}, ${b}, 0.6)`;
     };
 
     for (let x = 0; x < gridWidthInches; x += gridSizeInches) {
@@ -37,8 +47,8 @@ const Heatmap: React.FC<HeatmapProps> = ({ visible }) => {
         for (const light of lights) {
           totalLux += calculateLuxAtPoint(cx, cy, light, settings.defaultCeilingHeight);
         }
-        if (totalLux > 0) {
-          cells.push(<Rect key={`heat_${x}_${y}`} x={inchesToPixels(x)} y={inchesToPixels(y)} width={inchesToPixels(gridSizeInches)} height={inchesToPixels(gridSizeInches)} fill={getHeatColor(totalLux)} listening={false} />);
+        if (totalLux > 5) {
+          cells.push(<Rect key={`heat_${x}_${y}`} x={inchesToPixels(x)} y={inchesToPixels(y)} width={inchesToPixels(gridSizeInches)} height={inchesToPixels(gridSizeInches)} fill={getHeatColor(totalLux)} listening={false} cornerRadius={2} />);
         }
       }
     }
