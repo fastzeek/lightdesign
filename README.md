@@ -1,46 +1,64 @@
-# Getting Started with Create React App
+# Recessed Lighting Planner
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A web-based 2D application designed to assist users in planning and visualizing recessed lighting placements in a room or floor plan. Features include orthogonal wall drawing, object placement, light scallop generation, and glare detection.
 
-## Available Scripts
+## Local Development
 
-In the project directory, you can run:
+1. Install dependencies:
+   `npm install`
+2. Start the development server:
+   `npm run start-dev` (Assuming you configure package.json for this)
 
-### `npm start`
+## Docker Deployment (via Portainer)
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+The easiest way to deploy this application to a self-hosted server is by using [Portainer](https://www.portainer.io/) Stacks, which will build the static React bundle using Node.js and serve it efficiently via Nginx.
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+### Prerequisites
+* You have Portainer installed and running on your server.
+* You are logged into your Portainer dashboard.
 
-### `npm test`
+### Deployment Instructions
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+#### Option A: Deploy via GitHub Repository (Recommended)
+This method allows you to easily pull updates from your repository in the future.
 
-### `npm run build`
+1. In Portainer, navigate to your local environment and click on **Stacks**.
+2. Click **+ Add stack**.
+3. Name the stack (e.g., `lighting-planner`).
+4. In the **Build method** section, select **Repository**.
+5. Enter the Repository URL: `https://github.com/fastzeek/lightdesign` (or your fork URL).
+6. Set the Repository reference to `refs/heads/main` (or the specific branch you are using).
+7. Ensure the **Compose path** is set to `docker-compose.yml`.
+8. Scroll down and click **Deploy the stack**.
+   *(Note: The first deployment may take a few minutes as it downloads the Node image and compiles the React application).*
+9. Once deployed, the application will be accessible at `http://<your-server-ip>:8080`.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+#### Option B: Deploy via Web Editor (Manual Copy/Paste)
+If you prefer not to link the repository, you can deploy manually.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+1. In Portainer, navigate to **Stacks** -> **+ Add stack**.
+2. Name the stack (e.g., `lighting-planner`).
+3. Select **Web editor** as the Build method.
+4. Copy the contents of the `docker-compose.yml` file from this repository and paste it into the editor:
+   ```yaml
+   version: '3.8'
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+   services:
+     recessed-lighting-planner:
+       build:
+         context: .
+         dockerfile: Dockerfile
+       image: recessed-lighting-planner:latest
+       container_name: recessed_lighting_planner
+       ports:
+         - "8080:80"
+       restart: unless-stopped
+   ```
+5. Click **Deploy the stack**.
 
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
-
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
-
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
+### Changing the Port
+By default, the application maps to port `8080` on your host machine. If you want to use a different port, modify the `ports` mapping in `docker-compose.yml` before deploying:
+```yaml
+    ports:
+      - "80:80" # Maps port 80 on host to port 80 in container
+```

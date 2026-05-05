@@ -1,0 +1,12 @@
+version: '3.8'
+
+services:
+  recessed-lighting-planner:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: recessed-lighting-planner:latest
+    container_name: recessed_lighting_planner
+    ports:
+      - "8080:80"
+    restart: unless-stopped
